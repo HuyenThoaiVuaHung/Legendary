@@ -358,10 +358,11 @@ io.on("connection", (socket) => {
 
     lastTurnId = "";
     io.emit("clear-turn-player-kd");
-    io.emit("enable-answer-button-kd");
+
+    setTimeout(()=>io.emit("enable-answer-button-kd"), 3000);
   });
   socket.on("correct-mark-kd", () => {
-    io.emit("enable-answer-button-kd");
+    // io.emit("enable-answer-button-kd");
     var kdData = JSON.parse(
       fs.readFileSync(JSON.parse(fs.readFileSync(matchDataPath)).KDFilePath),
     );
@@ -400,8 +401,12 @@ io.on("connection", (socket) => {
     threeSecTimerType = "N";
     lastTurnId = "";
   });
+  socket.on("disable-answer-button-kd", ()=>{
+    io.emit("disable-answer-button-kd");
+  })
+
   socket.on("wrong-mark-kd", () => {
-    io.emit("enable-answer-button-kd");
+    // io.emit("enable-answer-button-kd");
     var kdData = JSON.parse(
       fs.readFileSync(JSON.parse(fs.readFileSync(matchDataPath)).KDFilePath),
     );
@@ -554,8 +559,9 @@ io.on("connection", (socket) => {
       kdCurrentMaxQuesNo,
       kdCurrentQuestionNo,
     );
-    io.emit("enable-answer-button-kd");
     io.emit("update-questions-number-kd", questionNo);
+    setTimeout(()=>io.emit("enable-answer-button-kd"), 3000);
+    
   });
   socket.on("get-vcnv-data", (callback) => {
     callback(
