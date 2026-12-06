@@ -1,3 +1,5 @@
 {
-    "deno.enable": false
+    "deno.enable": false,
+  "editor.fontFamily": "'Fira Code', monospace",
+  "editor.fontLigatures": true
 }

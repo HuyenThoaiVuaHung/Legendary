@@ -1062,6 +1062,8 @@ io.on("connection", (socket) => {
   });
   socket.on('reset-stealing-player', () => {
     lastStealingPlayerId = -1;
+    
+    io.emit("unlock-button-vd");
     io.emit("clear-stealing-player");
 
   });
@@ -1076,8 +1078,12 @@ io.on("connection", (socket) => {
       fs.readFileSync(JSON.parse(fs.readFileSync(matchDataPath)).VedichFilePath)
     );
     if (vdData.ifNSHV == true) {
-      matchData.players[vdData.currentPlayerId - 1].score -=
+      if (matchData.players[vdData.currentPlayerId - 1].score >= currentVdQuestion.value ) {
+        matchData.players[vdData.currentPlayerId - 1].score -=
         currentVdQuestion.value;
+      }else{
+        matchData.players[vdData.currentPlayerId - 1].score = 0
+      }
       log(
         "Player " +
         matchData.players[vdData.currentPlayerId - 1].name +
